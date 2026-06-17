@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <title>League of Legends</title>
+        <style>
+            html, body {
+                margin: 0;
+                padding: 0;
+                height: 100%;
+            }
+
+            #video-bg {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: -1;
+            }
+
+            nav {
+                background-color: rgba(0, 0, 0, 0.8);
+                padding: 15px 30px;
+                display: flex;
+                gap: 30px;
+                align-items: center;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            nav a:hover {
+                color: #c89b3c;
+            }
+
+            .hero {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 90vh;
+                text-align: center;
+            }
+
+            .hero img {
+                width: 500px;
+            }
+
+            .hero p {
+                color: white;
+                font-size: 16px;
+                font-style: italic;
+                font-weight: bold;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                max-width: 600px;
+            }
+
+            .btn {
+                margin-top: 20px;
+                padding: 15px 40px;
+                border: 2px solid #c89b3c;
+                background-color: transparent;
+                color: #c89b3c;
+                font-size: 16px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                cursor: pointer;
+            }
+
+            .btn:hover {
+                background-color: #c89b3c;
+                color: black;
+            }
+        </style>
+    </head>
+    <body>
+        <video id="video-bg" autoplay muted loop>
+            <source src="video/8ab3e227121c53aacab0c9b9f7a48adbc65db520.mp4" type="video/mp4">
+        </video>
+
+        <nav class="sds">
+            <img src="\images\Axel Games.png" alt="Axel Games" height="40">
+            <a href="apercu.html">Aperçu du jeu</a>
+            <a href="champions.html">Champions</a>
+            <a href="actus.html">Actualités</a>
+            <a href="esport.html">E-Sport</a>
+            <a href="univers.html">Univers</a>
+        </nav>
+
+        <div class="hero">
+            <img src="https://logo-marque.com/wp-content/uploads/2020/11/League-of-Legends-Logo-2009-2019-650x366.png" alt="League of Legends">
+            <p>Un MOBA en 5c5 dans lequel les équipes s'affrontent pour détruire le nexus ennemi</p>
+            <button class="btn" onclick="window.open('https://signup.leagueoflegends.com/fr-fr/signup/index#/', '_blank')">Jouez gratuitement</button>
+        </div>
+    </body>
+</html>
+    

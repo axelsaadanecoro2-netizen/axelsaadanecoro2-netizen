@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <title>Aperçu du jeu</title>
+        <style>
+            .btn {
+    padding: 15px 40px;
+    border: 2px solid #c89b3c;
+    background-color: transparent;
+    color: #c89b3c;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #c89b3c;
+    color: black;
+}
+            html, body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+            }
+
+            nav {
+                background-color: rgba(0, 0, 0, 0.9);
+                padding: 15px 30px;
+                display: flex;
+                gap: 30px;
+                align-items: center;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                font-size: 14px;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            nav a:hover {
+                color: #c89b3c;
+            }
+
+            .intro {
+                background-color:#0a0e1a;
+                text-align: center;
+                padding: 60px 20px;
+            }
+
+            .intro span {
+                font-size: 13px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: #ffffff;
+            }
+
+            .intro h1 {
+                font-size: 40px;
+                font-style: italic;
+                text-transform: uppercase;
+                margin: 10px 0;
+                color: white;
+            }
+
+            .intro p {
+                max-width: 500px;
+                margin: 0 auto;
+                color: #ffffff;
+                font-size: 14px;
+            }
+
+            .faille {
+                width: 100%;
+                height: 450px;
+                object-fit: cover;
+                display: block;
+            }
+
+            .qu-est-ce-que {
+                position: relative;
+                text-align: center;
+                color: white;
+            }
+
+            .qu-est-ce-que video {
+                width: 100%;
+                height: 400px;
+                object-fit: cover;
+                display: block;
+            }
+
+            .qu-est-ce-que .overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                box-sizing: border-box;
+            }
+
+            .qu-est-ce-que h2 {
+                font-size: 36px;
+                font-style: italic;
+                text-transform: uppercase;
+                margin: 0 0 15px 0;
+            }
+
+            .qu-est-ce-que p {
+                max-width: 500px;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            .sections {
+                background-color: #0a0e1a;
+                padding: 0;
+            }
+
+            .bloc {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 80px 100px;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+
+            .bloc.inverse {
+                flex-direction: row-reverse;
+            }
+
+            .bloc-texte {
+                max-width: 400px;
+                color: white;
+            }
+
+            .bloc-texte h2 {
+                font-size: 36px;
+                font-style: italic;
+                text-transform: uppercase;
+                color: white;
+                margin-bottom: 15px;
+                border-left: 4px solid #c89b3c;
+                padding-left: 15px;
+            }
+
+            .bloc-texte p {
+                font-size: 14px;
+                line-height: 1.8;
+                color: #aaa;
+            }
+
+            .bloc-icones {
+                display: flex;
+                gap: 30px;
+                margin-top: 20px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+
+            .icone-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+                transition: transform 0.2s;
+            }
+
+            .icone-item:hover {
+                transform: scale(1.1);
+            }
+
+            .icone-item img {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                border: 2px solid #c89b3c;
+                padding: 4px;
+                transition: border-color 0.2s;
+            }
+
+            .icone-item.actif img {
+                border-color: white;
+                box-shadow: 0 0 15px rgba(255,255,255,0.5);
+            }
+
+            .icone-item span {
+                font-size: 10px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #c89b3c;
+            }
+
+            .bloc-map img {
+                width: 420px;
+                border-radius: 10px;
+                border: 2px solid rgba(200, 155, 60, 0.3);
+                box-shadow: 0 0 30px rgba(200, 155, 60, 0.2);
+                transition: opacity 0.3s;
+            }
+
+            .detail {
+                background-color: #0d1220;
+                padding: 40px 100px;
+                color: white;
+                border-top: 1px solid rgba(200,155,60,0.2);
+            }
+
+            .detail h3 {
+                font-size: 14px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                color: #c89b3c;
+                margin-bottom: 10px;
+            }
+
+            .detail p {
+                font-size: 13px;
+                color: #888;
+                max-width: 600px;
+                line-height: 1.7;
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <img src="images/Axel Games.png" alt="Axel Games" height="40">
+            <a href="index.html">Accueil</a>
+            <a href="apercu.html">Aperçu du jeu</a>
+            <a href="champions.html">Champions</a>
+            <a href="actus.html">Actualités</a>
+            <a href="esport.html">E-Sport</a>
+            <a href="univers.html">Univers</a>
+        </nav>
+
+        <div class="intro">
+            <span>Bienvenue dans la faille</span>
+            <h1>Apprenez les bases</h1>
+            <p>Il y a beaucoup de choses à savoir sur League, alors commençons par les bases. Explorez le guide ci-dessous pour en apprendre plus sur le mode de jeu le plus populaire.</p>
+        </div>
+
+        <img class="faille" src="https://vignette.wikia.nocookie.net/leagueoflegends/images/8/87/Environmentart-sru-04_1920.jpg/revision/latest?cb=20160715155146&path-prefix=fr" alt="La Faille de l'Invocateur">
+
+        <div class="qu-est-ce-que">
+            <video autoplay muted loop>
+                <source src="video/comment jouer video.mp4" type="video/mp4">
+            </video>
+            <div class="overlay">
+                <h2>Qu'est-ce que<br>League of Legends ?</h2>
+                <p>League of Legends est un jeu de stratégie en équipe dans lequel deux équipes de cinq champions s'affrontent pour détruire la base adverse. Faites votre choix parmi plus de 140 champions disponibles, partez au combat, éliminez vos adversaires avec adresse et abattez les tourelles ennemies pour décrocher la victoire.</p>
+            </div>
+        </div>
+
+        <div class="sections">
+
+            <!-- DÉTRUIRE LA BASE -->
+            <div class="bloc">
+                <div class="bloc-texte">
+                    <h2>Détruire la base</h2>
+                    <p>Le Nexus est le cœur de la base de chaque équipe. Détruisez le Nexus ennemi en premier pour remporter la partie.</p>
+                    <div class="bloc-icones">
+                        <div class="icone-item actif" onclick="changerNexus('bleu', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/3f70356e890d0f5858fe9851f6f4de859223bf89-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Votre Nexus">
+                            <span>Votre Nexus</span>
+                        </div>
+                        <div class="icone-item" onclick="changerNexus('rouge', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/de5aec44fcea11a5320062399ff53b45bd76d060-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Nexus Ennemi">
+                            <span>Nexus Ennemi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bloc-map">
+                    <img id="map-nexus" src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d79ab89872173d65758e134c07ef0645f7a0e504-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=460" alt="Map Nexus">
+                </div>
+            </div>
+            <div class="detail">
+                <h3 id="detail-nexus-titre">Votre Nexus</h3>
+                <p id="detail-nexus-texte">Votre Nexus se trouve dans votre base. Si l'ennemi le détruit, vous perdez la partie. Défendez-le à tout prix !</p>
+            </div>
+
+            <!-- SE FRAYER UN CHEMIN -->
+            <div class="bloc inverse">
+                <div class="bloc-texte">
+                    <h2>Se frayer un chemin</h2>
+                    <p>Votre équipe doit détruire toutes les défenses d'au moins une voie pour pouvoir atteindre le Nexus ennemi.</p>
+                    <div class="bloc-icones">
+                        <div class="icone-item actif" onclick="changerVoie('tourelle', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/c955eecea79c17e8f5bcd5b4108e22dc674ad389-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Tourelles">
+                            <span>Tourelles</span>
+                        </div>
+                        <div class="icone-item" onclick="changerVoie('inhibiteur', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d173c3455cefd58b2a5817d9f75653935eff1393-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Inhibiteurs">
+                            <span>Inhibiteurs</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bloc-map">
+                    <img id="map-voie" src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/351bb454c18a5f55dc1d47ba5674e246bfaa171b-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=460" alt="Map Tourelle">
+                </div>
+            </div>
+            <div class="detail">
+                <h3 id="detail-voie-titre">Tourelles</h3>
+                <p id="detail-voie-texte">Les tourelles infligent des dégâts aux sbires et aux champions ennemis. Attaquez ces structures avec des sbires devant vous pour éviter que votre champion ne subisse des dégâts, puis foncez jusqu'au Nexus.</p>
+            </div>
+
+            <!-- À L'ASSAUT DE LA JUNGLE -->
+            <div class="bloc">
+                <div class="bloc-texte">
+                    <h2>À l'assaut<br>de la jungle</h2>
+                    <p>La jungle se trouve entre les voies et elle est remplie de monstres neutres et de plantes diverses. Les deux types de monstres les plus importants sont le baron Nashor et les dragons.</p>
+                    <div class="bloc-icones">
+                        <div class="icone-item actif" onclick="changerJungle('baron', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/c5aa9d0609c03b92ebb854c29537f9d5b9afe49f-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Baron Nashor">
+                            <span>Baron Nashor</span>
+                        </div>
+                        <div class="icone-item" onclick="changerJungle('dragon', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/dd3af4418ea63af03ad11d0c065f66a282a3cd7d-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Dragons">
+                            <span>Dragons</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bloc-map">
+                    <img id="map-jungle" src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/ed4bef5c2369044d76cf535e038b6c1f8d323f13-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=230" alt="Map Baron">
+                </div>
+            </div>
+            <div class="detail">
+                <h3 id="detail-jungle-titre">Baron Nashor</h3>
+                <p id="detail-jungle-texte">Le Baron Nashor est le monstre neutre le plus puissant de la Faille. Éliminer le Baron Nashor offre à votre équipe des bonus uniques qui peuvent vous permettre de faire tourner la partie en votre faveur.</p>
+            </div>
+
+            <!-- CHOISISSEZ VOTRE VOIE -->
+            <div class="bloc inverse">
+                <div class="bloc-texte">
+                    <h2>Choisissez votre voie</h2>
+                    <p>Il existe cinq postes qui donnent la formation d'équipe recommandée pour le jeu. Chaque voie correspond plus particulièrement à certains types de champions et de rôles.</p>
+                    <div class="bloc-icones">
+                        <div class="icone-item actif" onclick="changerVoie2('haut', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/8dac0c1318083c411c90f5f94feec17e84cb052b-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Voie du haut">
+                            <span>Voie du haut</span>
+                        </div>
+                        <div class="icone-item" onclick="changerVoie2('jungle', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/fa03a69b7c666230ae6945b83078e8a26027403a-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Jungle">
+                            <span>Jungle</span>
+                        </div>
+                        <div class="icone-item" onclick="changerVoie2('milieu', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/62fcfeb7dcbb737f0cdaceb554daf4237f2c234a-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Voie du milieu">
+                            <span>Voie du milieu</span>
+                        </div>
+                        <div class="icone-item" onclick="changerVoie2('bas', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/1059c2aebd67b535ce1348fa0b72b453a46f6b5e-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Voie du bas">
+                            <span>Voie du bas</span>
+                        </div>
+                        <div class="icone-item" onclick="changerVoie2('support', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d5dc4ba9080bf3c361e061afa69c9563aa38f5f9-980x980.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Support">
+                            <span>Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bloc-map">
+                    <img id="map-voie2" src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/fc8d0c8c803a8e91a1912df9054b3be90211a2d9-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613" alt="Map voie du haut">
+                </div>
+            </div>
+            <div class="detail">
+                <h3 id="detail-voie2-titre">Voie du haut</h3>
+                <p id="detail-voie2-texte">La voie du haut est souvent occupée par des champions résistants qui peuvent encaisser beaucoup de dégâts. Ils jouent généralement seuls et doivent tenir leur voie face à l'ennemi.</p>
+            </div>
+
+            <!-- RENFORCEZ VOTRE CHAMPION -->
+            <div class="bloc">
+                <div class="bloc-texte">
+                    <h2>Renforcez<br>votre champion</h2>
+                    <p>Les champions se renforcent en amassant de l'expérience, qui permet d'augmenter leur niveau, et des PO, qui permettent d'acheter de puissants objets au fil de la partie.</p>
+                    <div class="bloc-icones">
+                        <div class="icone-item actif" onclick="changerRenforcer('boutique', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/7c790e73c1d817e57c174d4c4cdceb87d061e5b6-2560x1440.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=987" alt="Boutique" style="border-radius:8px; width:80px; height:60px; object-fit:cover;">
+                            <span>Boutique</span>
+                        </div>
+                        <div class="icone-item" onclick="changerRenforcer('po', this)">
+                            <span style="font-size:30px;">💰</span>
+                            <span>Gagner des PO</span>
+                        </div>
+                        <div class="icone-item" onclick="changerRenforcer('xp', this)">
+                            <span style="font-size:30px;">⚔️</span>
+                            <span>Gagner de l'XP</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bloc-map">
+                    <video id="video-renforcer" width="420" style="border-radius:10px; border: 2px solid rgba(200,155,60,0.3); box-shadow: 0 0 30px rgba(200,155,60,0.2);" autoplay muted loop>
+                        <source id="source-renforcer" src="video/gagner des po.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            <div class="detail">
+                <h3 id="detail-renforcer-titre">Boutique</h3>
+                <p id="detail-renforcer-texte">La boutique vous permet d'acheter des objets avec les PO que vous avez gagnées et d'en vendre. Vous y avez uniquement accès depuis votre fontaine.</p>
+            </div>
+
+            <!-- DÉVERROUILLEZ VOS COMPÉTENCES -->
+            <div class="bloc inverse">
+                <div class="bloc-texte">
+                    <h2>Déverrouillez<br>vos compétences</h2>
+                    <p>Les champions ont cinq compétences uniques, deux sorts spéciaux et jusqu'à sept objets à la fois. Afin d'aider votre équipe de façon optimale, vous devrez découvrir l'ordre idéal dans lequel améliorer vos compétences, quels sorts d'invocateur prendre et quels objets acheter pour contrer l'équipe ennemie.</p>
+                    <div class="bloc-icones">
+                        <div class="icone-item actif" onclick="changerCompetences('competences', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/ff2658009bc8d73062c75a46a6b1c9e4bcbdabe6-128x128.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Compétences">
+                            <span>Compétences</span>
+                        </div>
+                        <div class="icone-item" onclick="changerCompetences('sorts', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/8501790b1f7c7579085c4b775c29c811f686217e-128x128.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Sorts d'invocateur">
+                            <span>Sorts<br>d'invocateur</span>
+                        </div>
+                        <div class="icone-item" onclick="changerCompetences('objets', this)">
+                            <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/1e0edaf92ca0f188c7edb5b03f9a7a8b8a15bde2-128x128.png?accountingTag=LoL&auto=format&fit=crop&q=80&h=80&w=80&crop=center" alt="Objets">
+                            <span>Objets</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bloc-map">
+                    <img id="map-competences" src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/0ba11ec8e7981f3b482e40cacd5780253d1f3bd3-1806x372.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613" alt="Compétences">
+                </div>
+            </div>
+            <div class="detail">
+                <h3 id="detail-competences-titre">Compétences</h3>
+                <p id="detail-competences-texte">La plupart des champions possèdent un kit unique composé de cinq compétences : une compétence passive, trois compétences de base et un ultime. Ces compétences sont assignées aux touches A, Z, E et R.</p>
+            </div>
+
+        </div>
+
+        <script>
+            function changerNexus(type, el) {
+                el.closest('.bloc-icones').querySelectorAll('.icone-item').forEach(i => i.classList.remove('actif'));
+                el.classList.add('actif');
+                const map = document.getElementById('map-nexus');
+                const titre = document.getElementById('detail-nexus-titre');
+                const texte = document.getElementById('detail-nexus-texte');
+                if (type === 'rouge') {
+                    map.src = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/5bf342fa15ae8a7cc0eda852fdb0361c5d7dcbbf-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=460";
+                    titre.textContent = "Nexus Ennemi";
+                    texte.textContent = "Le Nexus ennemi est en tout point similaire au vôtre, si ce n'est qu'il se trouve dans la base de l'équipe adverse. Détruisez le Nexus ennemi pour que votre équipe remporte la partie.";
+                } else {
+                    map.src = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/d79ab89872173d65758e134c07ef0645f7a0e504-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=460";
+                    titre.textContent = "Votre Nexus";
+                    texte.textContent = "Votre Nexus se trouve dans votre base. Si l'ennemi le détruit, vous perdez la partie. Défendez-le à tout prix !";
+                }
+            }
+
+            function changerVoie(type, el) {
+                el.closest('.bloc-icones').querySelectorAll('.icone-item').forEach(i => i.classList.remove('actif'));
+                el.classList.add('actif');
+                const map = document.getElementById('map-voie');
+                const titre = document.getElementById('detail-voie-titre');
+                const texte = document.getElementById('detail-voie-texte');
+                if (type === 'inhibiteur') {
+                    map.src = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/2c56d550aca55bcf28aeac0f2d9ecf35d7ff2c4f-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=460";
+                    titre.textContent = "Inhibiteurs";
+                    texte.textContent = "Les inhibiteurs se trouvent derrière les tourelles. En détruisant un inhibiteur, votre équipe fait apparaître des super sbires puissants qui aident à pousser la voie vers le Nexus ennemi.";
+                } else {
+                    map.src = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/351bb454c18a5f55dc1d47ba5674e246bfaa171b-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=460";
+                    titre.textContent = "Tourelles";
+                    texte.textContent = "Les tourelles infligent des dégâts aux sbires et aux champions ennemis. Attaquez ces structures avec des sbires devant vous pour éviter que votre champion ne subisse des dégâts, puis foncez jusqu'au Nexus.";
+                }
+            }
+
+            function changerJungle(type, el) {
+                el.closest('.bloc-icones').querySelectorAll('.icone-item').forEach(i => i.classList.remove('actif'));
+                el.classList.add('actif');
+                const map = document.getElementById('map-jungle');
+                const titre = document.getElementById('detail-jungle-titre');
+                const texte = document.getElementById('detail-jungle-texte');
+                if (type === 'dragon') {
+                    map.src = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/1faaf44ebe07ec29900a21db0810b130f4777342-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=460";
+                    titre.textContent = "Dragons";
+                    texte.textContent = "Les dragons offrent des bonus permanents à toute l'équipe qui les tue. Plus votre équipe tue de dragons, plus les bonus sont puissants. Tuer quatre dragons de la même âme donne un avantage considérable.";
+                } else {
+                    map.src = "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/ed4bef5c2369044d76cf535e038b6c1f8d323f13-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=230";
+                    titre.textContent = "Baron Nashor";
+                    texte.textContent = "Le Baron Nashor est le monstre neutre le plus puissant de la Faille. Éliminer le Baron Nashor offre à votre équipe des bonus uniques qui peuvent vous permettre de faire tourner la partie en votre faveur.";
+                }
+            }
+
+            function changerVoie2(type, el) {
+                el.closest('.bloc-icones').querySelectorAll('.icone-item').forEach(i => i.classList.remove('actif'));
+                el.classList.add('actif');
+                const map = document.getElementById('map-voie2');
+                const titre = document.getElementById('detail-voie2-titre');
+                const texte = document.getElementById('detail-voie2-texte');
+
+                const data = {
+                    haut: {
+                        map: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/fc8d0c8c803a8e91a1912df9054b3be90211a2d9-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613",
+                        titre: "Voie du haut",
+                        texte: "La voie du haut est souvent occupée par des champions résistants qui peuvent encaisser beaucoup de dégâts. Ils jouent généralement seuls et doivent tenir leur voie face à l'ennemi."
+                    },
+                    jungle: {
+                        map: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/eb84be329ef915096e908527267852ff26845bba-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613",
+                        titre: "Jungle",
+                        texte: "Le jungler se déplace entre les voies pour tuer des monstres neutres et aider ses coéquipiers en faisant des ganks surprises sur les ennemis."
+                    },
+                    milieu: {
+                        map: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/245d81d16cb5fef638753ce7d83e137a4d2aaca7-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613",
+                        titre: "Voie du milieu",
+                        texte: "La voie du milieu est souvent occupée par des mages ou des assassins très puissants. C'est une position centrale qui permet d'intervenir rapidement sur les autres voies."
+                    },
+                    bas: {
+                        map: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/87489b0e450b3fa59e176a3189c61c8eb9092c78-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613",
+                        titre: "Voie du bas",
+                        texte: "La voie du bas accueille généralement un tireur accompagné d'un support. Le tireur inflige des dégâts à distance et devient très puissant en fin de partie."
+                    },
+                    support: {
+                        map: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/ee41cd027bf8af85bebc07c8480b1304b793fc1e-3288x2100.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613",
+                        titre: "Support",
+                        texte: "Les supports sont les gardiens de l'équipe. Ils maintiennent leurs équipiers en vie et cherchent principalement à faciliter l'élimination des ennemis, tout en protégeant leur partenaire de la voie du bas."
+                    }
+                };
+
+                map.src = data[type].map;
+                titre.textContent = data[type].titre;
+                texte.textContent = data[type].texte;
+            }
+
+            function changerRenforcer(type, el) {
+                el.closest('.bloc-icones').querySelectorAll('.icone-item').forEach(i => i.classList.remove('actif'));
+                el.classList.add('actif');
+                const video = document.getElementById('video-renforcer');
+                const source = document.getElementById('source-renforcer');
+                const titre = document.getElementById('detail-renforcer-titre');
+                const texte = document.getElementById('detail-renforcer-texte');
+
+                const data = {
+                    boutique: {
+                        src: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/7c790e73c1d817e57c174d4c4cdceb87d061e5b6-2560x1440.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=987",
+                        titre: "Boutique",
+                        texte: "La boutique vous permet d'acheter des objets avec les PO que vous avez gagnées et d'en vendre. Vous y avez uniquement accès depuis votre fontaine."
+                    },
+                    po: {
+                        src: "video/gagner des po.mp4",
+                        titre: "Gagner des PO",
+                        texte: "Les PO s'obtiennent en tuant des sbires, des monstres de la jungle ou des champions ennemis. Plus vous en gagnez, plus vous pouvez acheter d'objets puissants."
+                    },
+                    xp: {
+                        src: "video/fight des mobs.mp4",
+                        titre: "Gagner de l'expérience",
+                        texte: "L'expérience s'obtient en étant proche des sbires ou monstres qui meurent. Plus votre niveau est élevé, plus vos sorts sont puissants et plus vous avez de points de vie."
+                    }
+                };
+
+                source.src = data[type].src;
+                video.load();
+                video.play();
+                titre.textContent = data[type].titre;
+                texte.textContent = data[type].texte;
+            }
+
+            function changerCompetences(type, el) {
+                el.closest('.bloc-icones').querySelectorAll('.icone-item').forEach(i => i.classList.remove('actif'));
+                el.classList.add('actif');
+                const map = document.getElementById('map-competences');
+                const titre = document.getElementById('detail-competences-titre');
+                const texte = document.getElementById('detail-competences-texte');
+
+                const data = {
+                    competences: {
+                        map: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/0ba11ec8e7981f3b482e40cacd5780253d1f3bd3-1806x372.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613",
+                        titre: "Compétences",
+                        texte: "La plupart des champions possèdent un kit unique composé de cinq compétences : une compétence passive, trois compétences de base et un ultime. Ces compétences sont assignées aux touches A, Z, E et R."
+                    },
+                    sorts: {
+                        map: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/3edf5b4e32d38eaab45eda9bdef7147703cf38d4-1806x372.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613",
+                        titre: "Sorts d'invocateur",
+                        texte: "Les sorts d'invocateur sont deux capacités supplémentaires que vous choisissez avant la partie. Ils peuvent vous aider à vous échapper, à poursuivre un ennemi ou à soigner votre champion en plein combat."
+                    },
+                    objets: {
+                        map: "https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/fb1e69d96d9b5d2fb20cad10985345cd6c795eed-1806x372.png?accountingTag=LoL&auto=format&fit=fill&q=80&w=613",
+                        titre: "Objets",
+                        texte: "Les objets s'achètent à la boutique avec vos PO. Ils renforcent les statistiques de votre champion comme les dégâts, la résistance ou la vitesse. Choisir les bons objets face à la composition ennemie est une part essentielle de la stratégie."
+                    }
+                };
+
+                map.src = data[type].map;
+                titre.textContent = data[type].titre;
+                texte.textContent = data[type].texte;
+            }
+            
+        </script>
+        <a href="pages/champions.html">Champions</a>
+        <div style="background-color: #0a0e1a; text-align: center; padding: 60px 20px; border-top: 1px solid rgba(200,155,60,0.2);">
+    <button class="btn" onclick="window.open('https://signup.leagueoflegends.com/fr-fr/signup/index#/', '_blank')">Installer le jeu</button>
+</div>
+    </body>
+    
+</html>

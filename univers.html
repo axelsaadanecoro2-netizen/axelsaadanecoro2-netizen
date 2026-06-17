@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Univers</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0a0e1a;
+        }
+
+        nav {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 30px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav a:hover { color: #c89b3c; }
+
+        .hero {
+            position: relative;
+            height: 400px;
+            background-image: url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ryze_0.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(10,14,26,0.6);
+        }
+
+        .hero-contenu {
+            position: relative;
+            color: white;
+        }
+
+        .hero-contenu span {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #c89b3c;
+        }
+
+        .hero-contenu h1 {
+            font-size: 55px;
+            font-style: italic;
+            text-transform: uppercase;
+            margin: 10px 0;
+        }
+
+        .hero-contenu p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.7;
+            padding: 0 20px;
+        }
+
+        .section-titre {
+            color: white;
+            font-size: 24px;
+            font-style: italic;
+            text-transform: uppercase;
+            margin: 0 0 25px 0;
+            padding-left: 15px;
+            border-left: 4px solid #c89b3c;
+        }
+
+        .regions {
+            padding: 60px 60px 30px;
+        }
+
+        .regions-grille {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .region-card {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .region-card.actif {
+            border-color: #c89b3c;
+        }
+
+        .region-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .region-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .region-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(10,14,26,0.95), transparent);
+            padding: 60px 15px 15px;
+        }
+
+        .region-overlay span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c89b3c;
+        }
+
+        .region-overlay h3 {
+            color: white;
+            font-size: 16px;
+            font-style: italic;
+            text-transform: uppercase;
+            margin: 5px 0 0;
+        }
+
+        .region-detail {
+            margin: 0 60px 70px;
+            background-color: #0d1220;
+            border: 1px solid rgba(200,155,60,0.2);
+            border-radius: 4px;
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .region-detail img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .region-detail-texte span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c89b3c;
+        }
+
+        .region-detail-texte h3 {
+            color: white;
+            font-size: 26px;
+            font-style: italic;
+            text-transform: uppercase;
+            margin: 8px 0 12px;
+        }
+
+        .region-detail-texte p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .lore-section {
+            padding: 0 60px 70px;
+        }
+
+        .lore-grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .lore-card {
+            background-color: #0d1220;
+            border: 1px solid rgba(200,155,60,0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .lore-card.actif {
+            border-color: #c89b3c;
+        }
+
+        .lore-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lore-card-infos {
+            padding: 18px;
+        }
+
+        .lore-card-infos span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c89b3c;
+        }
+
+        .lore-card h4 {
+            color: white;
+            font-size: 15px;
+            margin: 8px 0 6px;
+            line-height: 1.4;
+        }
+
+        .lore-card p {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .lore-detail {
+            margin: 0 60px 70px;
+            background-color: #0d1220;
+            border: 1px solid rgba(200,155,60,0.2);
+            border-radius: 4px;
+            padding: 30px;
+        }
+
+        .lore-detail span {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c89b3c;
+        }
+
+        .lore-detail h3 {
+            color: white;
+            font-size: 24px;
+            font-style: italic;
+            text-transform: uppercase;
+            margin: 8px 0 12px;
+        }
+
+        .lore-detail p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0;
+            max-width: 800px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <img src="images/Axel Games.png" alt="Axel Games" height="40">
+        <a href="index.html">Accueil</a>
+        <a href="apercu.html">Aperçu du jeu</a>
+        <a href="champions.html">Champions</a>
+        <a href="actus.html">Actualités</a>
+        <a href="esport.html">E-Sport</a>
+        <a href="univers.html">Univers</a>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-contenu">
+            <span>Bienvenue à</span>
+            <h1>Runeterra</h1>
+            <p>Un monde façonné par la magie, la technologie et les conflits entre nations. Découvrez les régions, les héros et les histoires qui composent l'univers de League of Legends.</p>
+        </div>
+    </div>
+
+    <div class="regions">
+        <div class="section-titre">Les Régions</div>
+        <div class="regions-grille" id="regions-grille">
+            <div class="region-card actif" onclick="changerRegion('demacia', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg" alt="Demacia">
+                <div class="region-overlay">
+                    <span>Royaume</span>
+                    <h3>Demacia</h3>
+                </div>
+            </div>
+            <div class="region-card" onclick="changerRegion('piltover', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg" alt="Piltover & Zaun">
+                <div class="region-overlay">
+                    <span>Cités</span>
+                    <h3>Piltover & Zaun</h3>
+                </div>
+            </div>
+            <div class="region-card" onclick="changerRegion('ionia', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg" alt="Ionia">
+                <div class="region-overlay">
+                    <span>Archipel</span>
+                    <h3>Ionia</h3>
+                </div>
+            </div>
+            <div class="region-card" onclick="changerRegion('noxus', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Darius_0.jpg" alt="Noxus">
+                <div class="region-overlay">
+                    <span>Empire</span>
+                    <h3>Noxus</h3>
+                </div>
+            </div>
+            <div class="region-card" onclick="changerRegion('freljord', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Braum_0.jpg" alt="Freljord">
+                <div class="region-overlay">
+                    <span>Terres gelées</span>
+                    <h3>Freljord</h3>
+                </div>
+            </div>
+            <div class="region-card" onclick="changerRegion('shurima', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Azir_0.jpg" alt="Shurima">
+                <div class="region-overlay">
+                    <span>Désert</span>
+                    <h3>Shurima</h3>
+                </div>
+            </div>
+            <div class="region-card" onclick="changerRegion('shadowisles', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_0.jpg" alt="Shadow Isles">
+                <div class="region-overlay">
+                    <span>Îles maudites</span>
+                    <h3>Îles de l'Ombre</h3>
+                </div>
+            </div>
+            <div class="region-card" onclick="changerRegion('bilgewater', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gangplank_0.jpg" alt="Bilgewater">
+                <div class="region-overlay">
+                    <span>Port</span>
+                    <h3>Bilgewater</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="region-detail">
+        <img id="region-detail-img" src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg" alt="">
+        <div class="region-detail-texte">
+            <span id="region-detail-type">Royaume</span>
+            <h3 id="region-detail-titre">Demacia</h3>
+            <p id="region-detail-texte">Demacia est un royaume fondé sur l'honneur, la justice et la loi. Ses habitants méprisent la magie, qu'ils considèrent comme une menace incontrôlable, et forment certains des soldats et juges les plus disciplinés de Runeterra.</p>
+        </div>
+    </div>
+
+    <div class="lore-section">
+        <div class="section-titre">Histoires</div>
+        <div class="lore-grille" id="lore-grille">
+            <div class="lore-card actif" onclick="changerLore('arcane', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Viktor_0.jpg" alt="Arcane">
+                <div class="lore-card-infos">
+                    <span>Série</span>
+                    <h4>Arcane : l'histoire de Piltover et Zaun</h4>
+                    <p>Découvrez les origines du conflit entre les deux cités sœurs à travers cette série acclamée.</p>
+                </div>
+            </div>
+            <div class="lore-card" onclick="changerLore('ionia', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/LeeSin_0.jpg" alt="Ionia">
+                <div class="lore-card-infos">
+                    <span>Lore</span>
+                    <h4>Les origines mystiques d'Ionia</h4>
+                    <p>Plongez dans la spiritualité et la magie naturelle qui façonnent cette région paisible.</p>
+                </div>
+            </div>
+            <div class="lore-card" onclick="changerLore('demacia', this)">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Sylas_0.jpg" alt="Demacia">
+                <div class="lore-card-infos">
+                    <span>Lore</span>
+                    <h4>Demacia : l'ordre contre la magie</h4>
+                    <p>Découvrez pourquoi ce royaume a fait de la lutte contre la magie sa raison d'être.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lore-detail">
+        <span id="lore-detail-type">Série</span>
+        <h3 id="lore-detail-titre">Arcane : l'histoire de Piltover et Zaun</h3>
+        <p id="lore-detail-texte">Arcane raconte l'histoire de deux sœurs, Vi et Jinx, séparées par le conflit grandissant entre Piltover, la cité du progrès, et Zaun, la cité souterraine livrée à elle-même. À travers leurs destins, la série explore les thèmes de l'inégalité, de l'innovation et de la famille brisée.</p>
+    </div>
+
+    <script>
+        function changerRegion(type, el) {
+            document.querySelectorAll('#regions-grille .region-card').forEach(c => c.classList.remove('actif'));
+            el.classList.add('actif');
+
+            const img = document.getElementById('region-detail-img');
+            const detailType = document.getElementById('region-detail-type');
+            const titre = document.getElementById('region-detail-titre');
+            const texte = document.getElementById('region-detail-texte');
+
+            const data = {
+                demacia: {
+                    img: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Garen_0.jpg",
+                    type: "Royaume",
+                    titre: "Demacia",
+                    texte: "Demacia est un royaume fondé sur l'honneur, la justice et la loi. Ses habitants méprisent la magie, qu'ils considèrent comme une menace incontrôlable, et forment certains des soldats et juges les plus disciplinés de Runeterra."
+                },
+                piltover: {
+                    img: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg",
+                    type: "Cités",
+                    titre: "Piltover & Zaun",
+                    texte: "Piltover, la cité du progrès, brille grâce à ses inventions et son hextech. Sous ses fondations se trouve Zaun, une cité industrielle livrée à elle-même où la chimie et la débrouille règnent. Les deux cités sont liées par un conflit social profond."
+                },
+                ionia: {
+                    img: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg",
+                    type: "Archipel",
+                    titre: "Ionia",
+                    texte: "Ionia est un archipel empreint de spiritualité où la magie naturelle coule à travers chaque forêt, montagne et rivière. Ses habitants vivent en harmonie avec les esprits, mais ont dû apprendre à se défendre face aux invasions étrangères."
+                },
+                noxus: {
+                    img: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Darius_0.jpg",
+                    type: "Empire",
+                    titre: "Noxus",
+                    texte: "Noxus est un empire impitoyable bâti sur la force et la conquête. Contrairement aux idées reçues, n'importe qui peut y gravir les échelons du pouvoir, qu'il soit mage, guerrier ou stratège, tant qu'il prouve sa valeur."
+                },
+                freljord: {
+                    img: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Braum_0.jpg",
+                    type: "Terres gelées",
+                    titre: "Freljord",
+                    texte: "Le Freljord est une terre glaciale et impitoyable où les tribus se battent pour survivre et dominer. La force, la résilience et l'honneur du combat sont au cœur de la culture de ses habitants."
+                },
+                shurima: {
+                    img: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Azir_0.jpg",
+                    type: "Désert",
+                    titre: "Shurima",
+                    texte: "Shurima fut autrefois un empire puissant avant de s'effondrer en poussière. Aujourd'hui ressuscité, ce désert tente de retrouver sa gloire passée à travers la magie ancienne et les ascendants divins."
+                },
+                shadowisles: {
+                    img: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_0.jpg",
+                    type: "Îles maudites",
+                    titre: "Îles de l'Ombre",
+                    texte: "Autrefois un royaume prospère, les Îles de l'Ombre ont été frappées par une catastrophe magique qui a transformé la terre et ses habitants en spectres maudits errant éternellement entre la vie et la mort."
+                },
+                bilgewater: {
+                    img: "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Gangplank_0.jpg",
+                    type: "Port",
+                    titre: "Bilgewater",
+                    texte: "Bilgewater est un port sans loi où pirates, chasseurs de primes et marchands se côtoient. Seule la force et la ruse permettent de survivre dans cette ville gouvernée par ceux qui osent prendre ce qu'ils veulent."
+                }
+            };
+
+            img.src = data[type].img;
+            detailType.textContent = data[type].type;
+            titre.textContent = data[type].titre;
+            texte.textContent = data[type].texte;
+        }
+
+        function changerLore(type, el) {
+            document.querySelectorAll('#lore-grille .lore-card').forEach(c => c.classList.remove('actif'));
+            el.classList.add('actif');
+
+            const detailType = document.getElementById('lore-detail-type');
+            const titre = document.getElementById('lore-detail-titre');
+            const texte = document.getElementById('lore-detail-texte');
+
+            const data = {
+                arcane: {
+                    type: "Série",
+                    titre: "Arcane : l'histoire de Piltover et Zaun",
+                    texte: "Arcane raconte l'histoire de deux sœurs, Vi et Jinx, séparées par le conflit grandissant entre Piltover, la cité du progrès, et Zaun, la cité souterraine livrée à elle-même. À travers leurs destins, la série explore les thèmes de l'inégalité, de l'innovation et de la famille brisée."
+                },
+                ionia: {
+                    type: "Lore",
+                    titre: "Les origines mystiques d'Ionia",
+                    texte: "Ionia est née de l'union profonde entre la magie naturelle et ses habitants. Pendant des siècles, les Ioniens ont vécu en harmonie avec les esprits, jusqu'à ce que l'invasion noxienne ne vienne bouleverser cet équilibre fragile et forcer le peuple à se battre pour défendre ses terres sacrées."
+                },
+                demacia: {
+                    type: "Lore",
+                    titre: "Demacia : l'ordre contre la magie",
+                    texte: "Après des siècles marqués par le chaos magique, Demacia a fait le choix de bannir toute forme de sorcellerie de son royaume. Cette loi stricte façonne toute la société démacienne, créant des tensions internes pour les citoyens nés avec des pouvoirs magiques qu'ils doivent cacher."
+                }
+            };
+
+            detailType.textContent = data[type].type;
+            titre.textContent = data[type].titre;
+            texte.textContent = data[type].texte;
+        }
+    </script>
+
+</body>
+</html>

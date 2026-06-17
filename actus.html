@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Actualités</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #0a0e1a;
+        }
+
+        nav {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 30px;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        nav a:hover { color: #c89b3c; }
+
+        .page-titre {
+            padding: 50px 60px 30px;
+        }
+
+        .page-titre h1 {
+            font-size: 50px;
+            font-style: italic;
+            text-transform: uppercase;
+            color: white;
+            margin: 0;
+            border-left: 5px solid #c89b3c;
+            padding-left: 20px;
+        }
+
+        .contenu {
+            background-color: #f0f0f0;
+            margin: 0 60px 60px;
+            border-radius: 4px;
+            padding: 40px;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .actu-card {
+            background-color: white;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .actu-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .actu-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            display: block;
+        }
+
+        .actu-card .actu-infos {
+            padding: 15px;
+        }
+
+        .actu-card .actu-categorie {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c89b3c;
+            font-weight: bold;
+        }
+
+        .actu-card .actu-date {
+            font-size: 11px;
+            color: #888;
+            margin-left: 8px;
+        }
+
+        .actu-card h2 {
+            font-size: 16px;
+            font-weight: bold;
+            color: #0a0e1a;
+            margin: 8px 0 6px;
+            line-height: 1.3;
+        }
+
+        .actu-card p {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .separateur {
+            color: #ccc;
+            margin: 0 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <img src="images/Axel Games.png" alt="Axel Games" height="40">
+        <a href="index.html">Accueil</a>
+        <a href="apercu.html">Aperçu du jeu</a>
+        <a href="champions.html">Champions</a>
+        <a href="actus.html">Actualités</a>
+        <a href="esport.html">E-Sport</a>
+        <a href="univers.html">Univers</a>
+    </nav>
+
+    <div class="page-titre">
+        <h1>Actus</h1>
+    </div>
+
+    <div class="contenu">
+        <div class="grille">
+
+            <div class="actu-card">
+                <img src="https://cmsassets.rgpub.io/sanity/images/dsfx7636/news/b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3-1920x1080.jpg" onerror="this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg'" alt="Patch 14.10">
+                <div class="actu-infos">
+                    <span class="actu-categorie">Notes de patch</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">10/06/2026</span>
+                    <h2>Notes de patch 14.10</h2>
+                    <p>Découvrez tous les changements apportés aux champions, objets et systèmes dans cette mise à jour.</p>
+                </div>
+            </div>
+
+            <div class="actu-card">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Arcane_Jinx_0.jpg" onerror="this.src='https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg'" alt="Nouveau champion">
+                <div class="actu-infos">
+                    <span class="actu-categorie">Champion</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">05/06/2026</span>
+                    <h2>Nouveau champion : Smolder arrive sur la Faille</h2>
+                    <p>Le petit dragon cracheur de feu fait son entrée officielle dans League of Legends.</p>
+                </div>
+            </div>
+
+            <div class="actu-card">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ezreal_0.jpg" alt="E-Sport">
+                <div class="actu-infos">
+                    <span class="actu-categorie">E-Sport</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">01/06/2026</span>
+                    <h2>MSI 2026 : le programme complet dévoilé</h2>
+                    <p>Toutes les équipes, les horaires et les groupes du Mid-Season Invitational 2026 sont maintenant connus.</p>
+                </div>
+            </div>
+
+            <div class="actu-card">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg" alt="Skin">
+                <div class="actu-infos">
+                    <span class="actu-categorie">Skins</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">28/05/2026</span>
+                    <h2>Nouvelle ligne de skins Astro disponible</h2>
+                    <p>Ahri, Lux et Ezreal s'habillent aux couleurs de l'espace dans cette nouvelle collection cosmique.</p>
+                </div>
+            </div>
+
+            <div class="actu-card">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Thresh_0.jpg" alt="Événement">
+                <div class="actu-infos">
+                    <span class="actu-categorie">Événement</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">20/05/2026</span>
+                    <h2>L'événement Solstice des Esprits est de retour</h2>
+                    <p>Participez aux missions, gagnez des récompenses exclusives et explorez le contenu thématique de cet événement saisonnier.</p>
+                </div>
+            </div>
+
+            <div class="actu-card">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Zed_0.jpg" alt="Communauté">
+                <div class="actu-infos">
+                    <span class="actu-categorie">Communauté</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">15/05/2026</span>
+                    <h2>Les meilleurs fan arts du mois de mai</h2>
+                    <p>La communauté League of Legends regorge de talents. Voici une sélection des plus belles créations du mois.</p>
+                </div>
+            </div>
+
+            <div class="actu-card">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg" alt="Mise à jour">
+                <div class="actu-infos">
+                    <span class="actu-categorie">Mise à jour</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">10/05/2026</span>
+                    <h2>Refonte du système de classement saison 2026</h2>
+                    <p>Riot Games annonce des changements majeurs au système de rang pour améliorer l'expérience compétitive.</p>
+                </div>
+            </div>
+
+            <div class="actu-card">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yasuo_0.jpg" alt="Guide">
+                <div class="actu-infos">
+                    <span class="actu-categorie">Guide</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">05/05/2026</span>
+                    <h2>Comment monter en classement rapidement ?</h2>
+                    <p>Nos conseils pour progresser efficacement et atteindre votre rang objectif cette saison.</p>
+                </div>
+            </div>
+
+            <div class="actu-card">
+                <img src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Lux_0.jpg" alt="Univers">
+                <div class="actu-infos">
+                    <span class="actu-categorie">Univers</span>
+                    <span class="separateur">|</span>
+                    <span class="actu-date">01/05/2026</span>
+                    <h2>L'histoire de Runeterra : les origines de Demacia</h2>
+                    <p>Plongez dans l'histoire de l'une des nations les plus puissantes de Runeterra et découvrez ses secrets.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
